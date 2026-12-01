@@ -7,86 +7,6 @@ const result = document.querySelector("#result");
 const answer = document.querySelector("#answer");
 const errorMessage = document.querySelector("#error");
 const sessionList = document.querySelector("#session-list");
-const breathingCircle = document.querySelector("#breathing-circle");
-const breathingPhase = document.querySelector("#breathing-phase");
-const breathingCount = document.querySelector("#breathing-count");
-const breathingStart = document.querySelector("#breathing-start");
-const breathingStop = document.querySelector("#breathing-stop");
-const breathingStatus = document.querySelector("#breathing-status");
-let breathingTimer;
-let breathingPhaseIndex = 0;
-let breathingSeconds = 4;
-let breathingRound = 0;
-
-const breathingPhases = [
-  { label: "Breathe in", seconds: 4, className: "is-inhaling" },
-  { label: "Breathe out", seconds: 6, className: "is-exhaling" }
-];
-
-function showBreathingStep() {
-  const phase = breathingPhases[breathingPhaseIndex];
-  breathingPhase.textContent = `${phase.label} ${breathingSeconds}`;
-  breathingCount.textContent = `Round ${breathingRound + 1} of 6`;
-  breathingCircle.classList.remove("is-inhaling", "is-exhaling");
-  breathingCircle.classList.add(phase.className);
-}
-
-function finishBreathing() {
-  clearInterval(breathingTimer);
-  breathingTimer = undefined;
-  breathingCircle.classList.remove("is-inhaling", "is-exhaling");
-  breathingPhase.textContent = "Finished";
-  breathingCount.textContent = "Nice work";
-  breathingStart.hidden = false;
-  breathingStop.hidden = true;
-  breathingStatus.textContent = "Your breathing can return to its normal pace now.";
-  renderSessions(saveSession({
-    id: crypto.randomUUID(),
-    kind: "breathing",
-    label: "Breathing reset",
-    text: "Completed a calm one-minute breathing routine.",
-    createdAt: "Just now"
-  }));
-}
-
-function stopBreathing() {
-  clearInterval(breathingTimer);
-  breathingTimer = undefined;
-  breathingCircle.classList.remove("is-inhaling", "is-exhaling");
-  breathingPhase.textContent = "Paused";
-  breathingCount.textContent = "Ready to try again";
-  breathingStart.hidden = false;
-  breathingStop.hidden = true;
-  breathingStatus.textContent = "That is okay. Start again whenever you feel ready.";
-}
-
-function startBreathing() {
-  clearInterval(breathingTimer);
-  breathingPhaseIndex = 0;
-  breathingSeconds = 4;
-  breathingRound = 0;
-  breathingStart.hidden = true;
-  breathingStop.hidden = false;
-  breathingStatus.textContent = "Follow the circle and keep the breath gentle.";
-  showBreathingStep();
-  breathingTimer = setInterval(() => {
-    breathingSeconds -= 1;
-    if (breathingSeconds > 0) {
-      showBreathingStep();
-      return;
-    }
-    if (breathingPhaseIndex === 1) {
-      breathingRound += 1;
-      if (breathingRound === 6) {
-        finishBreathing();
-        return;
-      }
-    }
-    breathingPhaseIndex = breathingPhaseIndex === 0 ? 1 : 0;
-    breathingSeconds = breathingPhases[breathingPhaseIndex].seconds;
-    showBreathingStep();
-  }, 1000);
-}
 
 function renderSessions(sessions = loadSessions()) {
   sessionList.replaceChildren();
@@ -191,8 +111,5 @@ document.querySelector("#start-over").addEventListener("click", () => {
   form.reset();
   document.querySelector("#coach-title").scrollIntoView({ behavior: "smooth", block: "center" });
 });
-
-breathingStart.addEventListener("click", startBreathing);
-breathingStop.addEventListener("click", stopBreathing);
 
 renderSessions();

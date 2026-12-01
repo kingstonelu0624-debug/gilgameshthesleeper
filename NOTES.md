@@ -17,7 +17,6 @@
 - Two made-up sample stories are included for the demo.
 - Saves on this computer only for now.
 - The main flow now clearly asks how the person slept and sends that sleep report to the AI for bedtime tips.
-- Added a local one-minute guided breathing routine with visible inhale, exhale, and round steps. Completion is saved in the browser.
 
 ## Run it
 
