@@ -64,6 +64,30 @@
           <p class="form-note">Your answer stays on this computer. The AI is for helpful ideas, not medical care.</p>
         </form>
 
+        <section class="breathing-routine" aria-labelledby="breathing-title">
+          <div class="routine-heading">
+            <p class="step-label">BEFORE BED</p>
+            <h2 id="breathing-title">Try a calm breathing reset</h2>
+            <p>Follow the circle for about one minute. Stop if you feel uncomfortable.</p>
+          </div>
+          <div class="breathing-panel">
+            <div class="breathing-circle" id="breathing-circle" aria-live="polite">
+              <span id="breathing-phase">Ready</span>
+              <strong id="breathing-count">6 rounds</strong>
+            </div>
+            <div class="routine-steps" aria-label="Breathing steps">
+              <span><b>1</b> Breathe in for 4</span>
+              <span><b>2</b> Breathe out for 6</span>
+              <span><b>3</b> Repeat 6 times</span>
+            </div>
+          </div>
+          <div class="routine-controls">
+            <button id="breathing-start" class="secondary-button routine-button" type="button">Start breathing reset</button>
+            <button id="breathing-stop" class="secondary-button routine-button" type="button" hidden>Stop for now</button>
+            <p id="breathing-status" class="routine-status" role="status">Ready when you are.</p>
+          </div>
+        </section>
+
         <div id="thinking" class="thinking" hidden>
           <span class="spinner"></span>
           <span>Thinking… making a plan for this kind of night.</span>
