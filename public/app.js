@@ -15,6 +15,7 @@ const breathingStop = document.querySelector("#breathing-stop");
 const breathingStatus = document.querySelector("#breathing-status");
 const soundStart = document.querySelector("#sound-start");
 const soundStop = document.querySelector("#sound-stop");
+const soundTimerDisplay = document.querySelector("#sound-timer");
 const soundStatus = document.querySelector("#sound-status");
 let breathingTimer;
 let breathingPhaseIndex = 0;
@@ -28,6 +29,7 @@ const breathingPhases = [
 
 let soundTimer;
 let soundCountdown;
+let soundPlayCountdown;
 let audioContext;
 let soundGain;
 let soundOscillators = [];
@@ -35,8 +37,10 @@ let soundOscillators = [];
 function stopCalmingSound(message = "Ready when you are.") {
   clearTimeout(soundTimer);
   clearInterval(soundCountdown);
+  clearInterval(soundPlayCountdown);
   soundTimer = undefined;
   soundCountdown = undefined;
+  soundPlayCountdown = undefined;
   if (soundGain && audioContext) {
     const now = audioContext.currentTime;
     soundGain.gain.cancelScheduledValues(now);
@@ -47,6 +51,7 @@ function stopCalmingSound(message = "Ready when you are.") {
   soundGain = undefined;
   soundStop.hidden = true;
   soundStart.hidden = false;
+  soundTimerDisplay.textContent = "Starts in 5 seconds · plays for 60 seconds";
   soundStatus.textContent = message;
 }
 
@@ -66,6 +71,12 @@ function playCalmingSound() {
     return oscillator;
   });
   soundStatus.textContent = "Playing softly. It will fade out when the timer ends.";
+  let secondsLeft = 60;
+  soundTimerDisplay.textContent = "Ends in 60 seconds";
+  soundPlayCountdown = setInterval(() => {
+    secondsLeft -= 1;
+    soundTimerDisplay.textContent = `Ends in ${secondsLeft} seconds`;
+  }, 1000);
   soundTimer = setTimeout(() => stopCalmingSound("The calming sound finished."), 60000);
 }
 
@@ -74,6 +85,7 @@ function startCalmingSound() {
   soundStart.hidden = true;
   soundStop.hidden = false;
   let seconds = 5;
+  soundTimerDisplay.textContent = `Starts in ${seconds} seconds`;
   soundStatus.textContent = `Starting in ${seconds}…`;
   soundCountdown = setInterval(() => {
     seconds -= 1;
@@ -83,6 +95,7 @@ function startCalmingSound() {
       playCalmingSound();
       return;
     }
+    soundTimerDisplay.textContent = `Starts in ${seconds} seconds`;
     soundStatus.textContent = `Starting in ${seconds}…`;
   }, 1000);
 }
