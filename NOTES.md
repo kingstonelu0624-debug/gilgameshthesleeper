@@ -32,6 +32,8 @@ Then open [http://localhost:3000](http://localhost:3000).
 - The online function imports the server-only `getKey()` helper. It reads `KEYGEN_URL` and `KEYGEN_TOKEN` from Vercel Project Settings environment variables.
 - Add `KEYGEN_URL` and `KEYGEN_TOKEN` in Vercel for the Production environment (and Preview if you want preview links to work). No other Vercel setting is required.
 - Browser saving remains localStorage, so each browser keeps its own data.
+- The local preview was checked again: the page loaded and one sample sleep report received a completed streamed AI answer.
+- Vercel environment values must contain only the URL and token values, not `KEYGEN_URL=` or `KEYGEN_TOKEN=`.
 
 ## Maybe Later
 
