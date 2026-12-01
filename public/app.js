@@ -125,6 +125,7 @@ form.addEventListener("submit", async (event) => {
   const formData = new FormData(form);
   const concern = formData.get("concern");
   const extra = formData.get("extra") || "";
+  const language = formData.get("language") || "English";
   if (!concern) return;
   setLoading(true);
   const controller = new AbortController();
@@ -134,7 +135,7 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/api/sleep-coach", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ concern, extra }),
+      body: JSON.stringify({ concern, extra, language }),
       signal: controller.signal
     });
     if (!response.ok) {

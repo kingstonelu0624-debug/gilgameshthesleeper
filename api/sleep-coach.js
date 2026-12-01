@@ -20,11 +20,12 @@ function errorPayload(message, fix) {
 
 export default async function handler(request, response) {
   if (request.method !== "POST") return response.status(405).json(errorPayload("This action only accepts a sleep report.", "Send a POST request from the app."));
-  const { concern = "", extra = "" } = request.body || {};
-  if (typeof concern !== "string" || typeof extra !== "string" || !concern.trim() || concern.length > 500 || extra.length > 800) {
+  const { concern = "", extra = "", language = "English" } = request.body || {};
+  const allowedLanguages = new Set(["English", "Spanish", "Chinese", "French", "Arabic"]);
+  if (typeof concern !== "string" || typeof extra !== "string" || typeof language !== "string" || !concern.trim() || !allowedLanguages.has(language) || concern.length > 500 || extra.length > 800) {
     return response.status(400).json(errorPayload("Please choose a sleep concern first.", "Choose a concern and keep the report short."));
   }
-  const input = `The person chose this sleep concern: ${concern.trim()}${extra.trim() ? `\nTheir sleep report: ${extra.trim()}` : ""}\nUse the sleep report as the main context. Give the one-time guided plan now, using fresh wording that fits this concern.`;
+  const input = `The person chose this sleep concern: ${concern.trim()}${extra.trim() ? `\nTheir sleep report: ${extra.trim()}` : ""}\nExplain the plan in ${language}. Use the sleep report as the main context. Give the one-time guided plan now, using fresh wording that fits this concern.`;
   try {
     let key = await getKey();
     const body = async () => JSON.stringify({ model: model(), reasoning: { effort: "none" }, instructions: await instructions(), input, tools: [{ type: "web_search" }], text: { verbosity: "low" }, max_output_tokens: 320, stream: true });

@@ -43,8 +43,11 @@ h1 { max-width: 700px; margin-bottom: 20px; font-size: clamp(2.5rem, 6vw, 5.2rem
 .choice-card strong { margin-bottom: 5px; font-size: .92rem; }
 .choice-card small { color: var(--muted); line-height: 1.35; font-size: .76rem; }
 .extra-note { display: block; margin: 26px 0 20px; }
-.extra-note > span { display: flex; gap: 7px; font-weight: 700; font-size: .85rem; margin-bottom: 9px; }
+.extra-note > span { display: flex; justify-content: space-between; align-items: end; gap: 16px; font-weight: 700; font-size: .85rem; margin-bottom: 9px; }
 .extra-note em { color: var(--muted); font-weight: 500; font-style: normal; }
+.language-choice { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.language-choice label { color: var(--muted); font-size: .75rem; font-weight: 600; }
+.language-choice select { border: 1px solid var(--line); border-radius: 8px; background: #171b2d; color: var(--ink); padding: 7px 26px 7px 9px; font: inherit; font-size: .76rem; }
 textarea { width: 100%; resize: vertical; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; color: var(--ink); outline: none; background: #171b2d; }
 textarea:focus { border-color: var(--lavender); box-shadow: 0 0 0 3px rgba(139, 125, 244, .12); }
 button { border: 0; cursor: pointer; }
@@ -98,6 +101,7 @@ footer { display: flex; justify-content: space-between; border-top: 1px solid va
   .moon { font-size: 5rem; margin-bottom: 7px; }
   .moon-card p { font-size: .62rem; }
   .choice-grid, .local-section { grid-template-columns: 1fr; }
+  .extra-note > span { align-items: flex-start; flex-direction: column; gap: 12px; }
   .breathing-panel { grid-template-columns: 1fr; }
   .breathing-circle { justify-self: center; }
   .local-section { gap: 25px; padding-top: 60px; }

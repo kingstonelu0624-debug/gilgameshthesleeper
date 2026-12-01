@@ -39,13 +39,15 @@ class AppHandler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(length) or "{}")
             concern = body.get("concern", "").strip()
             extra = body.get("extra", "").strip()
-            if not concern or len(concern) > 500 or len(extra) > 800:
+            language = body.get("language", "English").strip()
+            allowed_languages = {"English", "Spanish", "Chinese", "French", "Arabic"}
+            if not concern or language not in allowed_languages or len(concern) > 500 or len(extra) > 800:
                 self.send_json(400, {"error": "Please choose a sleep concern first."})
                 return
             message = f"The person chose this sleep concern: {concern}"
             if extra:
                 message += f"\nTheir sleep report: {extra}"
-            message += "\nUse the sleep report as the main context. Please give the one-time guided plan now, using fresh wording that fits this concern. Avoid repeating the phrase wind down."
+            message += f"\nExplain the plan in {language}. Use the sleep report as the main context. Please give the one-time guided plan now, using fresh wording that fits this concern. Avoid repeating the phrase wind down."
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream; charset=utf-8")
             self.send_header("Cache-Control", "no-cache")
