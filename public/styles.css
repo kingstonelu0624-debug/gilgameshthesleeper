@@ -72,6 +72,8 @@ button { border: 0; cursor: pointer; }
 .routine-controls { margin-top: 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .routine-button { margin: 0; padding: 9px 0; }
 .routine-status { margin: 0; color: var(--muted); font-size: .78rem; }
+.sound-routine { margin-top: 25px; padding: 25px 0 4px; border-top: 1px solid var(--line); }
+.sound-controls { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 18px; }
 .thinking, .result { margin-top: 28px; border-radius: 16px; padding: 25px; }
 .thinking { display: flex; align-items: center; gap: 12px; background: var(--lavender-light); color: var(--lavender-dark); font-weight: 700; }
 .spinner { width: 18px; height: 18px; border: 3px solid #c8c1ff; border-top-color: var(--lavender-dark); border-radius: 50%; animation: spin 1s linear infinite; }

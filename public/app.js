@@ -13,6 +13,9 @@ const breathingCount = document.querySelector("#breathing-count");
 const breathingStart = document.querySelector("#breathing-start");
 const breathingStop = document.querySelector("#breathing-stop");
 const breathingStatus = document.querySelector("#breathing-status");
+const soundStart = document.querySelector("#sound-start");
+const soundStop = document.querySelector("#sound-stop");
+const soundStatus = document.querySelector("#sound-status");
 let breathingTimer;
 let breathingPhaseIndex = 0;
 let breathingSeconds = 4;
@@ -22,6 +25,67 @@ const breathingPhases = [
   { label: "Breathe in", seconds: 4, className: "is-inhaling" },
   { label: "Breathe out", seconds: 6, className: "is-exhaling" }
 ];
+
+let soundTimer;
+let soundCountdown;
+let audioContext;
+let soundGain;
+let soundOscillators = [];
+
+function stopCalmingSound(message = "Ready when you are.") {
+  clearTimeout(soundTimer);
+  clearInterval(soundCountdown);
+  soundTimer = undefined;
+  soundCountdown = undefined;
+  if (soundGain && audioContext) {
+    const now = audioContext.currentTime;
+    soundGain.gain.cancelScheduledValues(now);
+    soundGain.gain.setTargetAtTime(0, now, 0.6);
+    soundOscillators.forEach((oscillator) => oscillator.stop(now + 2));
+  }
+  soundOscillators = [];
+  soundGain = undefined;
+  soundStop.hidden = true;
+  soundStart.hidden = false;
+  soundStatus.textContent = message;
+}
+
+function playCalmingSound() {
+  audioContext = audioContext || new AudioContext();
+  soundGain = audioContext.createGain();
+  soundGain.gain.setValueAtTime(0, audioContext.currentTime);
+  soundGain.gain.linearRampToValueAtTime(0.035, audioContext.currentTime + 2);
+  soundGain.connect(audioContext.destination);
+  soundOscillators = [220, 329.63].map((frequency, index) => {
+    const oscillator = audioContext.createOscillator();
+    oscillator.type = index ? "sine" : "triangle";
+    oscillator.frequency.value = frequency;
+    oscillator.detune.value = index ? -3 : 3;
+    oscillator.connect(soundGain);
+    oscillator.start();
+    return oscillator;
+  });
+  soundStatus.textContent = "Playing softly. It will fade out when the timer ends.";
+  soundTimer = setTimeout(() => stopCalmingSound("The calming sound finished."), 60000);
+}
+
+function startCalmingSound() {
+  stopCalmingSound("Ready when you are.");
+  soundStart.hidden = true;
+  soundStop.hidden = false;
+  let seconds = 5;
+  soundStatus.textContent = `Starting in ${seconds}…`;
+  soundCountdown = setInterval(() => {
+    seconds -= 1;
+    if (seconds <= 0) {
+      clearInterval(soundCountdown);
+      soundCountdown = undefined;
+      playCalmingSound();
+      return;
+    }
+    soundStatus.textContent = `Starting in ${seconds}…`;
+  }, 1000);
+}
 
 function showBreathingStep() {
   const phase = breathingPhases[breathingPhaseIndex];
@@ -198,5 +262,7 @@ breathingStop.addEventListener("click", stopBreathing);
 breathingCircle.addEventListener("click", () => {
   if (!breathingTimer) startBreathing();
 });
+soundStart.addEventListener("click", startCalmingSound);
+soundStop.addEventListener("click", () => stopCalmingSound("The calming sound stopped."));
 
 renderSessions();

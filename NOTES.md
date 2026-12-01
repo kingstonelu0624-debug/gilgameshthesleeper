@@ -18,6 +18,7 @@
 - Saves on this computer only for now.
 - The main flow now clearly asks how the person slept and sends that sleep report to the AI for bedtime tips.
 - Added a language menu beside the sleep report box. The guide can explain the plan in English, Spanish, Chinese, French, or Arabic.
+- Added a browser-only calming sound with a 5-second start countdown and a 60-second fade-out timer.
 - Added a local one-minute guided breathing routine with visible inhale, exhale, and round steps. Completion is saved in the browser.
 
 ## Run it
