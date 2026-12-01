@@ -195,5 +195,8 @@ document.querySelector("#start-over").addEventListener("click", () => {
 
 breathingStart.addEventListener("click", startBreathing);
 breathingStop.addEventListener("click", stopBreathing);
+breathingCircle.addEventListener("click", () => {
+  if (!breathingTimer) startBreathing();
+});
 
 renderSessions();

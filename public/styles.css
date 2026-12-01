@@ -60,7 +60,8 @@ button { border: 0; cursor: pointer; }
 .routine-heading h2 { margin: 0 0 8px; font-size: 1.35rem; letter-spacing: -.03em; }
 .routine-heading p:last-child { color: var(--muted); font-size: .85rem; line-height: 1.5; }
 .breathing-panel { display: grid; grid-template-columns: 180px 1fr; gap: 26px; align-items: center; margin-top: 22px; }
-.breathing-circle { width: 170px; height: 170px; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: #303760; border: 2px solid var(--lavender); color: var(--ink); box-shadow: 0 0 0 14px rgba(158, 146, 255, .08); transition: transform 1s ease, background 1s ease; }
+.breathing-circle { width: 170px; height: 170px; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: #303760; border: 2px solid var(--lavender); color: var(--ink); box-shadow: 0 0 0 14px rgba(158, 146, 255, .08); transition: transform 1s ease, background 1s ease; padding: 0; }
+.breathing-circle:hover { background: #3d4777; }
 .breathing-circle.is-inhaling { transform: scale(1.1); background: #3d4777; }
 .breathing-circle.is-exhaling { transform: scale(.92); background: #292f50; }
 .breathing-circle span { font-weight: 800; font-size: 1rem; }
