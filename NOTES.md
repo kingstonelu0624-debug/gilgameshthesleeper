@@ -38,6 +38,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 - Browser saving remains localStorage, so each browser keeps its own data.
 - The local preview was checked again: the page loaded and one sample sleep report received a completed streamed AI answer.
 - Vercel environment values must contain only the URL and token values, not `KEYGEN_URL=` or `KEYGEN_TOKEN=`.
+- The Vercel function converts the OpenAI stream into the app format so answers appear on the page correctly online.
 
 ## Maybe Later
 

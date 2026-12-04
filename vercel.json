@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/sleep-coach.js": { "maxDuration": 60 }
+  },
   "routes": [
     { "src": "/api/sleep-coach", "dest": "/api/sleep-coach.js" },
     { "src": "/", "dest": "/public/index.html" },

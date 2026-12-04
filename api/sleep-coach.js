@@ -39,7 +39,28 @@ export default async function handler(request, response) {
     response.setHeader("Content-Type", "text/event-stream; charset=utf-8");
     response.setHeader("Cache-Control", "no-cache");
     response.setHeader("Connection", "keep-alive");
-    for await (const chunk of openai.body) response.write(chunk);
+    const decoder = new TextDecoder();
+    let buffer = "";
+    for await (const chunk of openai.body) {
+      buffer += decoder.decode(chunk, { stream: true });
+      const events = buffer.split("\n\n");
+      buffer = events.pop() || "";
+      for (const eventText of events) {
+        const dataLine = eventText.split("\n").find((line) => line.startsWith("data:"));
+        if (!dataLine) continue;
+        let event;
+        try { event = JSON.parse(dataLine.slice(5).trim()); } catch { continue; }
+        if (event.type === "response.output_text.delta" && event.delta) {
+          response.write(`data: ${JSON.stringify({ type: "delta", text: event.delta.replaceAll("*", "") })}\n\n`);
+        }
+        if (event.type === "response.completed") {
+          response.write(`data: ${JSON.stringify({ type: "done" })}\n\n`);
+        }
+        if (event.type === "error") {
+          response.write(`data: ${JSON.stringify({ type: "error", error: { message: "The sleep guide could not answer right now.", fix: "Check the MindDo service and try again." } })}\n\n`);
+        }
+      }
+    }
     return response.end();
   } catch (error) {
     console.error(error.fix || "Check the MindDo service and internet connection, then try again.");
