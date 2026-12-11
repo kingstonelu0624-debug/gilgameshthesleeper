@@ -21,7 +21,7 @@ function errorPayload(message, fix) {
 export default async function handler(request, response) {
   if (request.method !== "POST") return response.status(405).json(errorPayload("This action only accepts a sleep report.", "Send a POST request from the app."));
   const { concern = "", extra = "", language = "English" } = request.body || {};
-  const allowedLanguages = new Set(["English", "Spanish", "Chinese", "French", "Arabic"]);
+  const allowedLanguages = new Set(["English", "Spanish", "Chinese", "Hindi", "Bengali", "Portuguese", "Russian", "Japanese", "Punjabi", "German", "Javanese", "Korean", "French", "Vietnamese", "Telugu", "Marathi", "Turkish", "Tamil", "Urdu", "Italian", "Thai", "Gujarati", "Persian", "Polish", "Ukrainian", "Malay", "Dutch", "Swahili", "Hebrew", "Greek", "Czech", "Swedish", "Hungarian", "Romanian", "Danish", "Finnish", "Norwegian", "Slovak", "Bulgarian", "Serbian", "Croatian", "Malayalam", "Kannada", "Amharic", "Hausa", "Yoruba", "Zulu", "Arabic"]);
   if (typeof concern !== "string" || typeof extra !== "string" || typeof language !== "string" || !concern.trim() || !allowedLanguages.has(language) || concern.length > 500 || extra.length > 800) {
     return response.status(400).json(errorPayload("Please choose a sleep concern first.", "Choose a concern and keep the report short."));
   }

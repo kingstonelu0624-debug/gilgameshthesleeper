@@ -40,7 +40,7 @@ class AppHandler(BaseHTTPRequestHandler):
             concern = body.get("concern", "").strip()
             extra = body.get("extra", "").strip()
             language = body.get("language", "English").strip()
-            allowed_languages = {"English", "Spanish", "Chinese", "French", "Arabic"}
+            allowed_languages = {"English", "Spanish", "Chinese", "Hindi", "Bengali", "Portuguese", "Russian", "Japanese", "Punjabi", "German", "Javanese", "Korean", "French", "Vietnamese", "Telugu", "Marathi", "Turkish", "Tamil", "Urdu", "Italian", "Thai", "Gujarati", "Persian", "Polish", "Ukrainian", "Malay", "Dutch", "Swahili", "Hebrew", "Greek", "Czech", "Swedish", "Hungarian", "Romanian", "Danish", "Finnish", "Norwegian", "Slovak", "Bulgarian", "Serbian", "Croatian", "Malayalam", "Kannada", "Amharic", "Hausa", "Yoruba", "Zulu", "Arabic"}
             if not concern or language not in allowed_languages or len(concern) > 500 or len(extra) > 800:
                 self.send_json(400, {"error": "Please choose a sleep concern first."})
                 return
