@@ -28,7 +28,7 @@ export default async function handler(request, response) {
   const input = `The person chose this sleep concern: ${concern.trim()}${extra.trim() ? `\nTheir sleep report: ${extra.trim()}` : ""}\nExplain the plan in ${language}. Use the sleep report as the main context. Give the one-time guided plan now, using fresh wording that fits this concern.`;
   try {
     let key = await getKey();
-    const body = async () => JSON.stringify({ model: model(), reasoning: { effort: "none" }, instructions: await instructions(), input, tools: [{ type: "web_search" }], text: { verbosity: "low" }, max_output_tokens: 320, stream: true });
+    const body = async () => JSON.stringify({ model: model(), reasoning: { effort: "none" }, instructions: await instructions(), input, tools: [], text: { verbosity: "low" }, max_output_tokens: 320, stream: true });
     let openai = await fetch("https://api.openai.com/v1/responses", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: await body() });
     if (openai.status === 401) {
       key = await getKey(true);

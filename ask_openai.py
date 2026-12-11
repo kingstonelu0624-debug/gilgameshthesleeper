@@ -84,7 +84,7 @@ Safety additions for this prototype:
         "reasoning": {"effort": "none"},
         "instructions": instructions,
         "input": user_message,
-        "tools": [{"type": "web_search"}],
+        "tools": [],
         "text": {"verbosity": "low"},
         "max_output_tokens": 320,
         "stream": stream,
@@ -96,7 +96,7 @@ Safety additions for this prototype:
         method="POST",
     )
     try:
-        return urllib.request.urlopen(request, timeout=75, context=SSL_CONTEXT)
+        return urllib.request.urlopen(request, timeout=20, context=SSL_CONTEXT)
     except urllib.error.HTTPError as error:
         if error.code == 401:
             try:
@@ -107,7 +107,7 @@ Safety additions for this prototype:
                     headers={"Content-Type": "application/json", "Authorization": f"Bearer {replacement}"},
                     method="POST",
                 )
-                return urllib.request.urlopen(retry, timeout=75, context=SSL_CONTEXT)
+                return urllib.request.urlopen(retry, timeout=20, context=SSL_CONTEXT)
             except KeygenError as keygen_error:
                 raise keygen_error from error
             except urllib.error.HTTPError as retry_error:

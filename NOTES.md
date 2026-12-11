@@ -1,4 +1,4 @@
-# Gilgameshthesleeper.com notes
+# Go to Bed notes
 
 ## Done
 

@@ -1,4 +1,4 @@
-# Project brief: Gilgameshthesleeper.com
+# Project brief: Go to Bed
 ## The competition
 - I’m entering the Presidential SI Challenge (Standard Track), a national K–12 competition. My age group: Elementary (grades K–5)
 - Judges score only a written entry (a PDF of up to 10 pages) and a video of up to 4 minutes. They reward a clear understanding of the problem and a sensible use of AI.

@@ -93,5 +93,5 @@ class AppHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     server = ThreadingHTTPServer(("127.0.0.1", PORT), AppHandler)
-    print(f"Gilgameshthesleeper.com is running at http://localhost:{PORT}")
+    print(f"Go to Bed is running at http://localhost:{PORT}")
     server.serve_forever()
