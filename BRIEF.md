@@ -20,6 +20,6 @@ Person B said they had a bad sleep because he or she was watching TV till 1 A.M
 - When it answers: it digitally tracks it since. you can talk to it/ chat to it whenever you want
 - Its job: My AI's job is too keep track of someones sleep by asking how to get better sleep etc. lllkjfionao
 - Who it talks to and how to sound: my ai is talking to the person and its just a text or you can use yout voice
-- Facts it must use: my ai should use facts from webs and combine them
+- Facts it must use: my ai should use general sleep information and the project safety rules. It must not diagnose, prescribe medicine, or claim to provide medical care.
 - Rules it must follow: my ai must'nt say something wrong or give the person a worse sleep then before
 - How to answer: my usually will take about 10 second to one minute since it searches things off the web like anything on the.
