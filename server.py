@@ -48,14 +48,15 @@ class AppHandler(BaseHTTPRequestHandler):
             message = f"The person chose this sleep concern: {concern}"
             if extra:
                 message += f"\nTheir sleep report: {extra}"
-            message += f"\nExplain the plan in {language}. Use the sleep report as the main context. Please give the one-time guided plan now, using fresh wording that fits this concern. Avoid repeating the phrase wind down."
+            detail = "Keep the plan brief and direct." if mode == "fast" else "Give a more detailed plan with a few clear steps, while keeping it easy to follow."
+            message += f"\nExplain the plan in {language}. Use the sleep report as the main context. Please give the one-time guided plan now, using fresh wording that fits this concern. {detail} Avoid repeating the phrase wind down."
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream; charset=utf-8")
             self.send_header("Cache-Control", "no-cache")
             self.send_header("Connection", "keep-alive")
             self.end_headers()
             try:
-                for delta in stream_openai(message, max_output_tokens=200 if mode == "fast" else 320):
+                for delta in stream_openai(message, max_output_tokens=200 if mode == "fast" else 500):
                     self.send_event({"type": "delta", "text": delta})
                 self.send_event({"type": "done"})
             except MissingKeyError:

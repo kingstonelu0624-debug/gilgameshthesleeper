@@ -161,7 +161,7 @@ def ask_openai(user_message):
     return answer
 
 
-def stream_openai(user_message, max_output_tokens=320):
+def stream_openai(user_message, max_output_tokens=500):
     with openai_request(user_message, stream=True, max_output_tokens=max_output_tokens) as response:
         for raw_line in response:
             line = raw_line.decode("utf-8").strip()
