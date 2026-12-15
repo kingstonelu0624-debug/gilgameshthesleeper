@@ -86,7 +86,7 @@ Safety additions for this prototype:
         "input": user_message,
         "tools": [],
         "text": {"verbosity": "low"},
-        "max_output_tokens": 320,
+        "max_output_tokens": 200,
         "stream": stream,
     }
     request = urllib.request.Request(
