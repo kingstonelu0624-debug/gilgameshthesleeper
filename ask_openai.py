@@ -62,7 +62,7 @@ def model_from_notes():
     return match.group(1) if match else "gpt-5.6-luna"
 
 
-def openai_request(user_message, stream=False):
+def openai_request(user_message, stream=False, max_output_tokens=320):
     api_key = get_key_from_minddo()
 
     instructions = f"""{brief_instructions()}
@@ -86,7 +86,7 @@ Safety additions for this prototype:
         "input": user_message,
         "tools": [],
         "text": {"verbosity": "low"},
-        "max_output_tokens": 200,
+        "max_output_tokens": max_output_tokens,
         "stream": stream,
     }
     request = urllib.request.Request(
@@ -161,8 +161,8 @@ def ask_openai(user_message):
     return answer
 
 
-def stream_openai(user_message):
-    with openai_request(user_message, stream=True) as response:
+def stream_openai(user_message, max_output_tokens=320):
+    with openai_request(user_message, stream=True, max_output_tokens=max_output_tokens) as response:
         for raw_line in response:
             line = raw_line.decode("utf-8").strip()
             if not line.startswith("data:"):
@@ -178,5 +178,7 @@ def stream_openai(user_message):
                 delta = event.get("delta", "").replace("*", "")
                 if delta:
                     yield delta
+            if event.get("type") == "response.completed":
+                return
             if event.get("type") == "error":
                 raise RuntimeError("unavailable")

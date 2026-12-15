@@ -40,8 +40,9 @@ class AppHandler(BaseHTTPRequestHandler):
             concern = body.get("concern", "").strip()
             extra = body.get("extra", "").strip()
             language = body.get("language", "English").strip()
+            mode = body.get("mode", "normal").strip()
             allowed_languages = {"English", "Spanish", "Chinese", "Hindi", "Bengali", "Portuguese", "Russian", "Japanese", "Punjabi", "German", "Javanese", "Korean", "French", "Vietnamese", "Telugu", "Marathi", "Turkish", "Tamil", "Urdu", "Italian", "Thai", "Gujarati", "Persian", "Polish", "Ukrainian", "Malay", "Dutch", "Swahili", "Hebrew", "Greek", "Czech", "Swedish", "Hungarian", "Romanian", "Danish", "Finnish", "Norwegian", "Slovak", "Bulgarian", "Serbian", "Croatian", "Malayalam", "Kannada", "Amharic", "Hausa", "Yoruba", "Zulu", "Arabic"}
-            if not concern or language not in allowed_languages or len(concern) > 500 or len(extra) > 800:
+            if not concern or language not in allowed_languages or mode not in {"fast", "normal"} or len(concern) > 500 or len(extra) > 800:
                 self.send_json(400, {"error": "Please choose a sleep concern first."})
                 return
             message = f"The person chose this sleep concern: {concern}"
@@ -54,7 +55,7 @@ class AppHandler(BaseHTTPRequestHandler):
             self.send_header("Connection", "keep-alive")
             self.end_headers()
             try:
-                for delta in stream_openai(message):
+                for delta in stream_openai(message, max_output_tokens=200 if mode == "fast" else 320):
                     self.send_event({"type": "delta", "text": delta})
                 self.send_event({"type": "done"})
             except MissingKeyError:

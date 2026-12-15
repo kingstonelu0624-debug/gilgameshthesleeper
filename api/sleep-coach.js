@@ -20,15 +20,15 @@ function errorPayload(message, fix) {
 
 export default async function handler(request, response) {
   if (request.method !== "POST") return response.status(405).json(errorPayload("This action only accepts a sleep report.", "Send a POST request from the app."));
-  const { concern = "", extra = "", language = "English" } = request.body || {};
+  const { concern = "", extra = "", language = "English", mode = "normal" } = request.body || {};
   const allowedLanguages = new Set(["English", "Spanish", "Chinese", "Hindi", "Bengali", "Portuguese", "Russian", "Japanese", "Punjabi", "German", "Javanese", "Korean", "French", "Vietnamese", "Telugu", "Marathi", "Turkish", "Tamil", "Urdu", "Italian", "Thai", "Gujarati", "Persian", "Polish", "Ukrainian", "Malay", "Dutch", "Swahili", "Hebrew", "Greek", "Czech", "Swedish", "Hungarian", "Romanian", "Danish", "Finnish", "Norwegian", "Slovak", "Bulgarian", "Serbian", "Croatian", "Malayalam", "Kannada", "Amharic", "Hausa", "Yoruba", "Zulu", "Arabic"]);
-  if (typeof concern !== "string" || typeof extra !== "string" || typeof language !== "string" || !concern.trim() || !allowedLanguages.has(language) || concern.length > 500 || extra.length > 800) {
+  if (typeof concern !== "string" || typeof extra !== "string" || typeof language !== "string" || typeof mode !== "string" || !concern.trim() || !allowedLanguages.has(language) || !["fast", "normal"].includes(mode) || concern.length > 500 || extra.length > 800) {
     return response.status(400).json(errorPayload("Please choose a sleep concern first.", "Choose a concern and keep the report short."));
   }
   const input = `The person chose this sleep concern: ${concern.trim()}${extra.trim() ? `\nTheir sleep report: ${extra.trim()}` : ""}\nExplain the plan in ${language}. Use the sleep report as the main context. Give the one-time guided plan now, using fresh wording that fits this concern.`;
   try {
     let key = await getKey();
-    const body = async () => JSON.stringify({ model: model(), reasoning: { effort: "none" }, instructions: await instructions(), input, tools: [], text: { verbosity: "low" }, max_output_tokens: 200, stream: true });
+    const body = async () => JSON.stringify({ model: model(), reasoning: { effort: "none" }, instructions: await instructions(), input, tools: [], text: { verbosity: "low" }, max_output_tokens: mode === "fast" ? 200 : 320, stream: true });
     let openai = await fetch("https://api.openai.com/v1/responses", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: await body() });
     if (openai.status === 401) {
       key = await getKey(true);
