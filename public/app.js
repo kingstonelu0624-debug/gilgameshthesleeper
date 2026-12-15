@@ -1,4 +1,4 @@
-import { loadSessions, saveSession } from "/storage.js";
+import { loadSessions, saveSession } from "./storage.js";
 
 const form = document.querySelector("#coach-form");
 const button = document.querySelector("#coach-button");
